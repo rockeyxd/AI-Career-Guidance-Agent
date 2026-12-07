@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerNexus AI — Multi-Agent Career Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">CN</div>
+      <div>
+        <h1>CareerNexus <span class="badge-ai">AGENTIC AI</span></h1>
+        <p class="subtitle">4-Agent Career Trajectory, Skill-Gap & Executive Interview Engine</p>
+      </div>
+    </div>
+
+    <div class="status-cluster">
+      <div id="engine-status-pill" class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="engine-status-text">Initializing Agents...</span>
+      </div>
+      <button id="btn-load-demo" class="btn-ghost" title="Populate realistic AI/ML candidate profile">
+        ✨ Load Sample Profile
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: Candidate Telemetry Input -->
+    <aside class="panel input-panel">
+      <div class="panel-header">
+        <h2>01 · Candidate Telemetry</h2>
+        <span class="tag">INPUT VECTOR</span>
+      </div>
+
+      <form id="career-form" class="form-stack">
+        <div class="form-row">
+          <div class="field">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" value="Deepu MN" required />
+          </div>
+          <div class="field">
+            <label for="location">Target Hub</label>
+            <input type="text" id="location" value="Bengaluru, India" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="current_role">Current Stage / Role</label>
+            <input type="text" id="current_role" value="B.Tech AI & ML (3rd Year)" required />
+          </div>
+          <div class="field">
+            <label for="experience_level">Experience Tier</label>
+            <select id="experience_level">
+              <option value="Student / Fresher" selected>Student / Fresher</option>
+              <option value="1-3 Years">1–3 Years</option>
+              <option value="3-6 Years">3–6 Years</option>
+              <option value="Senior / Lead">Senior / Lead</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="target_role">Target Destination Role</label>
+            <input type="text" id="target_role" value="AI Systems & Applied ML Engineer" required />
+          </div>
+          <div class="field">
+            <label for="timeline_weeks">Sprint Horizon</label>
+            <select id="timeline_weeks">
+              <option value="8">8 Weeks (Intensive)</option>
+              <option value="12" selected>12 Weeks (Standard)</option>
+              <option value="24">24 Weeks (Deep Mastery)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="skill-entry">Core Skill Stack <span class="hint">(Press Enter to add)</span></label>
+          <div class="skill-input-wrap">
+            <input type="text" id="skill-entry" placeholder="e.g., PyTorch, FastAPI, Docker..." />
+            <button type="button" id="btn-add-skill" class="btn-mini">+ Add</button>
+          </div>
+          <div id="skill-chips" class="chip-container"></div>
+        </div>
+
+        <div class="field">
+          <div class="label-between">
+            <label for="resume_summary">Projects & Experience Brief</label>
+            <label for="pdf-upload" class="upload-link">📄 Upload PDF Resume</label>
+            <input type="file" id="pdf-upload" accept=".pdf" hidden />
+          </div>
+          <textarea id="resume_summary" rows="4" placeholder="Paste key projects, internships, or resume highlights...">Built an Autonomous Driving Intelligence prototype in Python/Streamlit with multi-object tracking, trained fcn_resnet50 on Sen1Floods11 satellite imagery, and architected multi-agent FastAPI pipelines.</textarea>
+        </div>
+
+        <button type="submit" id="btn-run-agents" class="btn-primary">
+          <span class="btn-icon">⚡</span> Launch 4-Agent Career Synthesis
+        </button>
+      </form>
+
+      <!-- Live Agent Execution Pipeline -->
+      <div class="pipeline-box">
+        <div class="pipeline-title">AGENT EXECUTION TELEMETRY</div>
+        <div id="agent-pipeline-list" class="agent-steps">
+          <div class="agent-step" data-agent="PROFILE_AUDITOR">
+            <span class="step-dot"></span>
+            <div class="step-info">
+              <strong>Agent 01 · Profile Auditor</strong>
+              <span>Awaiting telemetry vector</span>
+            </div>
+          </div>
+          <div class="agent-step" data-agent="MARKET_SCOUT">
+            <span class="step-dot"></span>
+            <div class="step-info">
+              <strong>Agent 02 · Market Scout</strong>
+              <span>Standby</span>
+            </div>
+          </div>
+          <div class="agent-step" data-agent="ROADMAP_ARCHITECT">
+            <span class="step-dot"></span>
+            <div class="step-info">
+              <strong>Agent 03 · Roadmap Architect</strong>
+              <span>Standby</span>
+            </div>
+          </div>
+          <div class="agent-step" data-agent="INTERVIEW_COACH">
+            <span class="step-dot"></span>
+            <div class="step-info">
+              <strong>Agent 04 · Interview Coach</strong>
+              <span>Standby</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: Multi-Tab Intelligence Dashboard -->
+    <section class="dashboard-area">
+      <!-- Top KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight-card">
+          <span class="kpi-label">CAREER READINESS INDEX</span>
+          <div class="kpi-value-row">
+            <span id="kpi-score" class="kpi-big">—</span>
+            <span class="kpi-unit">/ 100</span>
+          </div>
+          <span id="kpi-mode-badge" class="kpi-sub">Run synthesis to compute</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">TOP ROLE COMPENSATION</span>
+          <div class="kpi-value-row">
+            <span id="kpi-salary" class="kpi-med">₹14.0 – 26.0 LPA</span>
+          </div>
+          <span id="kpi-global-salary" class="kpi-sub">Global: $125k – $175k</span>
+        </div>
+
+        <div class="kpi-card">
+          <span class="kpi-label">MARKET DEMAND VELOCITY</span>
+          <div class="kpi-value-row">
+            <span id="kpi-demand" class="kpi-med accent-emerald">+34% YoY</span>
+          </div>
+          <span id="kpi-top-role" class="kpi-sub">AI Systems & Applied ML</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="tab-bar">
+        <button class="tab-btn active" data-tab="tab-overview">📊 Overview & Skill Radar</button>
+        <button class="tab-btn" data-tab="tab-roles">🎯 Role & Market Match</button>
+        <button class="tab-btn" data-tab="tab-roadmap">🗺️ 12-Week Execution Roadmap</button>
+        <button class="tab-btn" data-tab="tab-coach">🎙️ Resume & Live Mock Coach</button>
+      </nav>
+
+      <!-- TAB 1: Overview & Skill Radar -->
+      <div id="tab-overview" class="tab-content active">
+        <div class="verdict-banner">
+          <div class="verdict-tag">EXECUTIVE AGENT VERDICT</div>
+          <p id="executive-verdict">
+            Configure your profile on the left and click <strong>Launch 4-Agent Career Synthesis</strong> to generate a personalized skill-gap radar, salary intelligence, sprint roadmap, and interactive interview coaching.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <h3>6-Axis Competency Radar</h3>
+              <span class="tag">CURRENT VS TARGET</span>
+            </div>
+            <div class="canvas-holder">
+              <canvas id="skillRadarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Core Leverage Strengths</h3>
+                <span class="tag tag-emerald">VERIFIED</span>
+              </div>
+              <ul id="strengths-list" class="signal-list positive">
+                <li>Click "Launch 4-Agent Career Synthesis" to audit strengths.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>High-Priority Skill Gaps</h3>
+                <span class="tag tag-amber">ACTION REQUIRED</span>
+              </div>
+              <ul id="gaps-list" class="signal-list warning">
+                <li>Awaiting gap diagnosis from Profile Auditor.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Role & Market Match -->
+      <div id="tab-roles" class="tab-content">
+        <div id="roles-grid" class="roles-grid"></div>
+      </div>
+
+      <!-- TAB 3: Execution Roadmap -->
+      <div id="tab-roadmap" class="tab-content">
+        <div id="roadmap-timeline" class="roadmap-timeline"></div>
+      </div>
+
+      <!-- TAB 4: Resume Upgrades & Live Mock Interviewer -->
+      <div id="tab-coach" class="tab-content">
+        <div class="two-col-grid coach-grid">
+          <div class="stack-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Quantified Resume Power Bullets</h3>
+                <button id="btn-copy-bullets" class="btn-mini">Copy All</button>
+              </div>
+              <ul id="resume-bullets-list" class="bullet-upgrade-list"></ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>High-Signal Interview Drills</h3>
+                <span class="tag">RUBRIC INCLUDED</span>
+              </div>
+              <div id="interview-questions-list" class="questions-stack"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Live Coach Chat -->
+          <div class="panel chat-panel">
+            <div class="panel-header">
+              <h3>Live AI Interview Simulator</h3>
+              <span id="chat-badge" class="tag tag-emerald">READY</span>
+            </div>
+            <div id="chat-messages" class="chat-feed">
+              <div class="msg msg-ai">
+                <strong>Interview Coach:</strong> Paste your answer to any of the interview drills on the left, or ask how to pitch your projects to hiring managers. I will grade your technical depth and metric impact.
+              </div>
+            </div>
+           <form id="chat-form" class="chat-input-bar">
+  <label for="chat-input" class="sr-only">
+    Interview coach message
+  </label>
+  <input
+    type="text"
+    id="chat-input"
+    placeholder="Type your interview answer or career question..."
+    required
+  />
+  <button type="submit" class="btn-primary btn-send">Send</button>
+</form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
